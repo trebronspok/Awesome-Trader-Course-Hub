@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Technical Analysis of Financial Markets | Awesome Trader™</title>
+<style>
+:root{--bg:#08131d;--panel:#102330;--panel2:#16303e;--ink:#f2f7fa;--muted:#b6c9d4;--accent:#78e5c4;--gold:#ffcf7b;--red:#ffadaf;--line:#35515f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.15vw,19px)/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:.5rem .8rem}button:hover:not(:disabled){background:var(--panel2);border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.5rem;width:100%}header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 3vw;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:.02em}.brand span{color:var(--accent)}.header-tools{display:flex;gap:.5rem}.module-nav{display:flex;gap:.5rem;padding:.7rem 3vw;overflow:auto}.module-nav button{white-space:nowrap;font-size:.8em}.module-nav button[aria-current]{background:var(--accent);color:var(--bg);font-weight:700}main{max-width:1280px;margin:auto;padding:1rem 4vw 1.5rem;min-height:62vh}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.75em;margin-bottom:.5rem}h1{font-size:clamp(2rem,3.5vw,3.2rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 .9rem;max-width:30ch}h2{font-size:1.12em;margin:0 0 .4rem}h3{font-size:1em;margin:.1rem 0 .5rem}.lead{color:var(--muted);font-size:1.08em;max-width:80ch;margin:0 0 1.1rem}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:start}.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.layout .grid{grid-template-columns:1fr}.card,.lab,.quiz,figure{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}.card p{margin:.3rem 0 0;color:var(--muted)}figure{margin:0;min-width:0}svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:14px system-ui;fill:var(--muted)}svg .accent{fill:var(--accent)}svg .gold{fill:var(--gold)}svg .axis{stroke:var(--line);stroke-width:1}svg .price{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}svg .reference{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 5;fill:none}figcaption{font-size:.78em;color:var(--muted);margin-top:.6rem}.note{border-left:3px solid var(--gold);padding:.65rem 1rem;background:#211f1a;color:#ffe3b5;border-radius:0 8px 8px 0;margin:1rem 0 0;font-size:.9em}.takeaway{color:var(--accent);font-weight:650;margin:1rem 0 0}.flow{display:flex;gap:.7rem;flex-wrap:wrap}.flow span{flex:1;min-width:145px;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.flow b{display:block;color:var(--accent);font-size:1.1em}.lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}label{display:block;font-size:.85em;color:var(--muted)}label input,label select,label textarea{margin-top:.3rem}.results{background:var(--bg);border-radius:10px;padding:1rem;min-width:0}.result{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}.result strong{color:var(--accent);text-align:right}.error{color:var(--red)}.small,.assumptions{color:var(--muted);font-size:.8em}.options{display:grid;gap:.6rem;margin:1rem 0}.options button{text-align:left}.options button.correct{border-color:var(--accent);background:#163a32}.options button.incorrect{border-color:var(--red);background:#412329}.feedback{padding:.8rem;background:var(--bg);border-radius:8px;margin:.8rem 0;color:var(--muted)}.feedback b{color:var(--ink)}.quiz-actions{display:flex;gap:.6rem;flex-wrap:wrap}.primary{background:var(--accent);color:var(--bg);font-weight:700}.primary:hover:not(:disabled){color:var(--ink)}footer{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:.7rem 4vw 1rem;max-width:1280px;margin:auto}.ownership{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;font-size:.75em;margin-bottom:.6rem}.ownership strong{color:var(--accent);font-size:1.1em}.ownership span{color:var(--muted)}.controls{display:flex;gap:.8rem;align-items:center;justify-content:space-between}.slide-picker{max-width:470px;flex:1}.counter{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}progress{display:block;width:100%;height:5px;margin:.7rem 0;accent-color:var(--accent)}progress::-webkit-progress-bar{background:var(--panel2)}progress::-webkit-progress-value{background:var(--accent)}.footer-note{display:flex;justify-content:space-between;gap:1rem;font-size:.7em;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.help{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:1rem;z-index:5}.help-content{max-width:650px;max-height:90vh;overflow:auto;background:var(--panel);padding:1.5rem;border-radius:16px;border:1px solid var(--line)}.help-content p{color:var(--muted)}.checklist{display:grid;gap:.6rem}.checklist label{display:flex;align-items:start;gap:.6rem;color:var(--ink);font-size:1em}.checklist input{width:auto;margin-top:.4rem}.journal{margin-top:1rem}.journal textarea{min-height:100px}body:fullscreen{overflow:auto}#printDeck{display:none}
+@media(max-width:800px){.layout,.lab-layout{grid-template-columns:1fr}main{min-height:0;padding:1rem 5vw}figure{max-width:650px}.brand{font-size:.85em}.header-tools button{font-size:.8em;padding:.4rem .5rem}header{padding:.7rem 4vw}h1{font-size:2rem}.controls{flex-wrap:wrap;gap:.5rem}.slide-picker{order:4;flex-basis:100%;max-width:none}.footer-note{display:block}.module-nav{padding:.6rem 4vw}.ownership{font-size:.7em}footer{padding:.6rem 4vw}.fields{grid-template-columns:1fr 1fr}}
+svg .axis{fill:none}.layout>*,.lab-layout>*{min-width:0}
+@media(max-width:800px){.footer-note span{display:block}}
+@media(max-width:600px){figure{overflow-x:auto}figure svg{min-width:480px}figcaption::after{content:" On narrow screens, scroll the chart horizontally."}}
+@media(max-width:380px){.fields{grid-template-columns:1fr}.brand{max-width:140px}.header-tools{gap:.3rem}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;color:black;font:12pt/1.4 system-ui}header,.module-nav,main,footer,.help,noscript{display:none!important}#printDeck{display:block}.print-slide{break-after:page;page-break-after:always}.print-slide:last-child{break-after:auto}h1{font-size:25pt;max-width:none}.lead,.card p,.small,.assumptions,figcaption,.ownership span{color:#333}.card,.lab,.quiz,figure,.results,.feedback{background:white;border-color:#aaa;color:black;break-inside:avoid}.layout{grid-template-columns:1.2fr 1fr}.grid{gap:.5rem}.card{padding:.6rem}svg{--muted:#333;--accent:#14594c;--gold:#805000;--red:#a43040;--line:#888}.eyebrow,.takeaway,.ownership strong,.result strong{color:#14594c}.note{color:#333;background:#faf4e7}.ownership{margin-top:1rem;border-top:1px solid #aaa;padding-top:.5rem}.print-slide button{display:none}.print-slide input,.print-slide select,.print-slide textarea{background:white;color:black}.print-slide .lab-layout{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">TECHNICAL<span> / </span>ANALYSIS</div><div class="header-tools"><button id="helpButton" aria-haspopup="dialog">How to use</button><button id="fullscreen">Fullscreen</button></div></header>
+<nav class="module-nav" id="modules" aria-label="Course modules"></nav>
+<main id="slide" aria-labelledby="slideTitle"></main>
+<footer><div class="ownership"><strong>Awesome Trader™</strong><span>© 2026 Awesome Trader. All rights reserved.</span></div><div class="controls"><button id="prev" aria-label="Previous slide">Previous</button><label class="slide-picker"><span class="sr-only">Jump to slide</span><select id="slideSelect"></select></label><span id="counter" class="counter"></span><button id="next" class="primary" aria-label="Next slide">Next</button></div><progress id="progress" aria-label="Course slide progress" max="1" value="1"></progress><div class="footer-note"><span>EDUCATION ONLY · Hypothetical charts, not recommendations.</span><span>Arrow keys · Home / End · ? for help</span></div><p id="globalError" class="error" role="alert" hidden></p><div class="sr-only" id="announcement" aria-live="polite"></div></footer>
+<div class="help" id="help" hidden><section class="help-content" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1"><h2 id="helpTitle">Your learning controls</h2><p>Previous / Next, Left / Right, Page Up / Page Down, Home / End and the slide selector navigate. Module tabs jump to each overview. Shortcuts pause in form controls; buttons retain their normal keyboard behavior. Focus a chart to scroll it with arrow keys on narrow screens. Press ? for help and Escape to close.</p><p>Four labs explore OHLC, price reactions, RSI and Fibonacci. Invalid values produce an explanation, not an invented result. Quizzes explain each answer, retain choices during this visit and can be reset. Notes and lab inputs also stay in memory until reload; nothing is sent or stored externally.</p><p>On small screens, scroll vertically. Fullscreen depends on the browser; use its fullscreen control if unavailable. Browser Print exports every slide with ownership text, quiz solutions and lab assumptions. The final exercise is a process checklist, not an automated trading score.</p><p>All charts are synthetic schematics. This local file uses no external resources, gives no live signals and makes no trades.</p><button id="closeHelp" class="primary">Close help</button></section></div>
+<div id="printDeck"></div>
+<noscript><p class="note">Enable JavaScript to view this interactive course. No internet or installation is needed.</p></noscript>
+<script>
+'use strict';
+const moduleNames=['Start','01 · Charts','02 · Price action','03 · Candles','04 · Patterns','05 · Indicators','06 · Fibonacci / Waves','07 · Profiles','Process'];
+const slides=[];
+const ownership='<div class="ownership"><strong>Awesome Trader™</strong><span>© 2026 Awesome Trader. All rights reserved.</span></div>';
+const cards=items=>'<div class="grid">'+items.map(([h,p])=>`<section class="card"><h2>${h}</h2><p>${p}</p></section>`).join('')+'</div>';
+const flow=items=>'<div class="flow">'+items.map(([h,p])=>`<span><b>${h}</b>${p}</span>`).join('')+'</div>';
+function add(module,title,lead,items,diagram='',note='',takeaway=''){slides.push({module,title,lead,items,diagram,note,takeaway});}
+function lab(module,title,lead,kind){slides.push({module,title,lead,lab:kind});}
+function quiz(module,title,questions){slides.push({module,title,lead:'Choose an answer, then explain the reasoning in your own words. Feedback is educational, not a trading signal.',questions});}
+function svgFrame(content,label,caption){return `<figure tabindex="0" aria-label="Scrollable chart"><svg viewBox="0 0 500 270" role="img" aria-label="${label}"><path class="axis" d="M35 20V235H475"/><text x="38" y="258">Time / sequence →</text>${content}</svg><figcaption>${caption} Synthetic schematic; not historical data or a signal.</figcaption></figure>`;}
+const path=(d,cls='price')=>`<path class="${cls}" d="${d}"/>`;
+const text=(x,y,t,cls='')=>`<text x="${x}" y="${y}" class="${cls}">${t}</text>`;
+const zone=(y,h=16)=>`<rect x="40" y="${y}" width="430" height="${h}" fill="var(--gold)" opacity=".13"/><path class="reference" d="M40 ${y+h/2}H470"/>`;
+// Chart coordinates increase downwards: a higher close has a smaller y value.
+function bar(x,oy,hy,ly,cy,w=22){const color=cy<oy?'var(--accent)':'var(--red)';return `<path d="M${x} ${hy}V${ly}" stroke="${color}" stroke-width="3"/><rect x="${x-w/2}" y="${Math.min(oy,cy)}" width="${w}" height="${Math.max(2,Math.abs(oy-cy))}" fill="${color}"/>`;}
+function diagram(kind){
+ let s='',caption='';
+ switch(kind){
+ case 'chart':s=path('M45 200L85 178L125 188L165 140L205 156L245 105L285 125L325 72L365 91L410 48L465 62')+text(55,45,'Price: synthetic units')+text(265,211,'Observe → test → explain');caption='Price is evidence of transactions, not a forecast.';break;
+ case 'types':s=path('M50 100L85 75L120 110L155 65')+text(50,145,'Line: closes')+'<path class="price" d="M240 55V125M228 95H240M240 72H252"/>'+text(205,145,'OHLC bar')+bar(380,105,45,130,65)+text(335,145,'Candlestick')+text(52,203,'Same data can look different by chart type.');caption='Line omits intrabar extremes; OHLC bars and candles retain them.';break;
+ case 'ohlc':s=bar(240,150,45,215,90,55)+text(286,50,'High 110')+text(286,94,'Close 106')+text(286,154,'Open 100')+text(286,218,'Low 94')+text(48,120,'Body = 6')+text(48,180,'Wicks = extremes');caption='A bullish candle: O 100, H 110, L 94, C 106.';break;
+ case 'timeframes':s=path('M45 190L120 155L195 163L270 115L345 123L465 55')+path('M45 215L70 187L95 204L120 165L145 190L170 158L195 181L220 140L245 162L270 128L295 142L320 108L345 129L370 90L395 106L420 72L445 89L465 70','reference')+text(53,48,'Broader structure / finer fluctuations')+text(53,228,'One market, different aggregation');caption='Higher-timeframe trend can contain lower-timeframe pullbacks.';break;
+ case 'sessions':s='<rect x="50" y="60" width="140" height="26" fill="var(--accent)" opacity=".7"/><rect x="170" y="112" width="155" height="26" fill="var(--gold)" opacity=".7"/><rect x="275" y="164" width="150" height="26" fill="var(--red)" opacity=".7"/>'+text(50,50,'Tokyo ~00–09 UTC')+text(170,103,'London ~08–17 UTC')+text(275,155,'New York ~13–22 UTC')+text(50,220,'Standard-time examples; DST shifts apply.');caption='Not a universal trading calendar; check local dates, holidays and your broker.';break;
+ case 'zones':s=zone(65)+zone(185)+path('M45 160L90 80L135 192L180 90L225 185L270 77L315 160L360 110L415 180L465 140')+text(55,57,'Resistance zone')+text(55,225,'Support zone');caption='Zones bracket prior reactions; their width is chosen before the next test.';break;
+ case 'supply':s=zone(166,24)+path('M45 185L90 169L125 180L160 174L205 86L260 52L305 80L345 120L390 181L435 152L465 125')+text(60,215,'Base')+text(215,45,'Departure')+text(350,108,'Revisit');caption='An origin-of-move zone is a hypothesis about a future reaction, not visible resting orders.';break;
+ case 'trend':s=path('M45 215L95 155L145 183L195 112L245 142L295 65L345 100L395 42L455 77')+path('M45 215L455 64','reference')+text(105,148,'HH')+text(145,207,'HL')+text(245,164,'HL')+text(303,57,'HH');caption='Higher swing highs and lows; the dashed trendline connects selected lows.';break;
+ case 'range':s=zone(70)+zone(175)+path('M45 151L95 78L145 177L195 82L245 176L295 80L345 175L395 90L465 149')+text(65,44,'Range: repeated boundary tests')+text(310,218,'Midrange: less clear location');caption='A range can persist or transition; classification depends on the chosen timeframe.';break;
+ case 'breakout':s=zone(100)+path('M45 177L95 124L145 153L195 110L245 132L295 81L345 111L395 63L465 43')+text(278,65,'Break')+text(323,144,'Retest')+text(58,210,'Close beyond + predefined follow-through');caption='One hypothetical break and retest; many breaks fail or never retest.';break;
+ case 'fakeout':s=zone(100)+path('M45 182L95 128L145 155L195 112L245 134L295 63L335 129L385 162L465 191')+text(272,45,'Excursion')+text(331,111,'Back inside')+text(57,216,'Failure is known only after subsequent action.');caption='A wick beyond a zone alone does not prove acceptance.';break;
+ case 'candles':s=bar(90,150,55,195,90)+bar(180,90,60,200,175)+bar(270,130,65,210,130)+bar(360,95,85,215,112)+text(60,226,'Bull')+text(153,226,'Bear')+text(247,226,'Doji')+text(330,226,'Hammer');caption='Shape categories describe OHLC, not an automatic entry.';break;
+ case 'doji':s=bar(105,135,55,205,136)+bar(245,75,75,210,76)+bar(385,185,45,186,185)+text(65,232,'Long-legged')+text(209,232,'Dragonfly')+text(346,232,'Gravestone');caption='Small bodies; wick distribution differs. “Small” is relative to recent range.';break;
+ case 'hammer':s=bar(80,70,60,135,123)+bar(155,125,110,185,174)+bar(250,154,145,222,142)+bar(345,155,110,179,116)+text(208,245,'Long lower wick')+text(313,88,'Possible follow-through');caption='A hammer is studied after a decline and at a relevant location.';break;
+ case 'engulf':s=bar(110,115,95,165,150)+bar(180,162,70,185,87)+bar(320,160,85,183,106)+bar(390,90,66,198,180)+text(85,227,'Bullish body engulf')+text(296,227,'Bearish body engulf');caption='Second real body covers the first body; wicks need not be engulfed.';break;
+ case 'shooting':s=bar(80,195,120,211,138)+bar(155,135,75,153,89)+bar(250,88,24,112,102)+bar(345,111,96,181,165)+text(205,47,'Upper rejection')+text(309,210,'Possible follow-through');caption='A shooting star is studied after a rise; color is secondary to location and wick.';break;
+ case 'evening':s=bar(115,210,65,222,84)+bar(245,61,35,92,67)+bar(375,76,62,200,174)+text(80,245,'Rise')+text(213,118,'Small body')+text(330,226,'Close into body');caption='Three-candle bearish model; strict gap definitions are uncommon in continuous markets.';break;
+ case 'morning':s=bar(115,65,50,220,199)+bar(245,218,192,238,213)+bar(375,207,72,222,97)+text(80,245,'Decline')+text(205,178,'Small body')+text(325,57,'Recovery');caption='Three-candle bullish model; stronger recovery is often defined beyond the first-body midpoint.';break;
+ case 'double':s=path('M45 205L105 65L160 145L220 68L280 155L345 192L420 214')+path('M75 145H340','reference')+text(83,47,'Top 1')+text(201,47,'Top 2')+text(162,135,'Neckline')+text(287,177,'Break');caption='Double top schematic; invert it for a double bottom. Peaks need not match exactly.';break;
+ case 'hs':s=path('M45 208L95 115L145 170L220 40L290 170L345 110L395 176L465 224')+path('M110 170H450','reference')+text(58,102,'Shoulder')+text(201,28,'Head')+text(323,95,'Shoulder')+text(185,199,'Neckline');caption='A reversal model after an uptrend; inverse head and shoulders is the mirrored model.';break;
+ case 'triangle':s=path('M55 207L105 53L155 178L205 85L255 158L305 107L350 138L400 87L460 48')+path('M100 53L355 130M55 208L355 135','reference')+text(70,28,'Converging boundaries')+text(290,205,'Break direction uncertain');caption='A symmetrical triangle contracts; it may break either way.';break;
+ case 'flag':s=path('M50 216L115 73L170 114L205 92L240 138L280 111L315 153L355 97L415 45')+path('M115 73L315 121M170 114L330 167','reference')+text(48,160,'Pole')+text(200,185,'Flag')+text(345,77,'Break');caption='A flag often pauses a trend; wedges can also signal reversals, so continuation is not assured.';break;
+ case 'cup':s=path('M45 75Q150 248 270 77L305 114L335 96L360 118L385 75L450 43')+path('M45 75H450','reference')+text(124,222,'Rounded base')+text(304,156,'Handle')+text(397,62,'Rim break');caption='Cup and handle schematic; the handle typically stays in the upper part of the cup.';break;
+ case 'pivot':s=zone(125)+path('M45 173L105 95L165 143L225 62L285 115L345 180L405 124L465 86')+path('M45 55H465M45 205H465','reference')+text(48,46,'R1 110')+text(48,117,'P 100')+text(48,226,'S1 90');caption='Prior-session H 110, L 90, C 100 yields classical P 100, R1 110, S1 90.';break;
+ case 'harmonic':s=path('M55 212L145 42L235 148L325 84L415 186')+text(43,234,'X')+text(137,31,'A')+text(227,174,'B')+text(319,70,'C')+text(411,211,'D')+text(54,58,'Five points; test ratios and tolerance.')+text(54,255,'Model-specific ratios, not magical levels');caption='XABCD geometry only. Different harmonic families have different constraints.';break;
+ case 'wyckoff':s=zone(87)+zone(183)+path('M45 48L90 186L145 109L195 179L245 96L295 206L335 164L380 78L465 40')+text(70,224,'Range / tests')+text(256,247,'Possible spring')+text(378,112,'Markup?');caption='Accumulation interpretation is one hypothesis; a failed range or distribution interpretation may compete.';break;
+ case 'ma':s=path('M45 211L85 153L125 182L165 109L205 140L245 71L285 119L325 62L365 96L410 37L465 71')+path('M45 205Q155 168 245 124T465 66','reference')+text(65,45,'Price: jagged')+text(250,214,'MA: smoothed / lagged');caption='A moving average follows prices; smoothing sacrifices speed.';break;
+ case 'atr':s=bar(105,130,90,170,110)+bar(245,62,30,105,88)+path('M75 110H290','reference')+text(52,210,'Previous close 100')+text(300,52,'Current high 108')+text(300,110,'Current low 103')+text(52,244,'TR = max(5, 8, 3) = 8');caption='Gap-aware true range uses the previous close; ATR averages true ranges.';break;
+ case 'bands':s=path('M45 205Q180 10 310 130T465 65','reference')+path('M45 225Q180 80 310 195T465 130','reference')+path('M45 215L95 165L145 80L195 100L245 138L295 160L345 200L395 178L465 102')+text(50,42,'Envelope around an average')+text(52,247,'Band width varies with volatility.');caption='Illustrative envelope: no fixed percentage of real prices is guaranteed to stay inside.';break;
+ case 'sar':s=path('M45 208L95 163L145 180L195 118L245 135L295 80L345 103L395 145L465 172')+[65,115,165,215,265,315].map((x,i)=>`<circle cx="${x}" cy="${230-i*22}" r="4" fill="var(--gold)"/>`).join('')+'<circle cx="385" cy="104" r="4" fill="var(--gold)"/><circle cx="435" cy="130" r="4" fill="var(--gold)"/>'+text(54,46,'Dots trail; switch after crossing')+text(310,217,'Reversal ≠ profit');caption='SAR accelerates a trailing reference in trends; repeated reversals can whipsaw in ranges.';break;
+ case 'rsi':s=path('M45 200L95 135L145 160L195 80L245 70L295 98L345 55L395 110L465 130')+path('M45 75H465M45 180H465','reference')+text(45,63,'70')+text(45,204,'30')+text(230,235,'RSI scale: 0–100');caption='An oscillator can remain elevated in a trend. Extremes are conditions, not reversal instructions.';break;
+ case 'macd':s=path('M45 188Q150 48 245 125T465 97')+path('M45 197Q170 80 270 141T465 116','reference')+[70,110,150,190,230,270,310,350,390,430].map((x,i)=>`<rect x="${x}" y="${i<5?205-(i+1)*5:205}" width="14" height="${i<5?(i+1)*5:(10-i)*5}" fill="${i<5?'var(--accent)':'var(--red)'}" opacity=".7"/>`).join('')+text(60,35,'MACD line / signal line')+text(295,251,'Histogram = difference');caption='Line and histogram geometry is schematic; crossing is a lagging condition.';break;
+ case 'vwap':s=path('M45 194L95 133L145 163L195 73L245 103L295 54L345 112L395 147L465 108')+path('M45 193Q145 145 245 126T465 116','reference')+text(50,45,'Price / session VWAP')+text(50,235,'Reset / anchor changes the benchmark.');caption='VWAP depends on available price-volume observations, not a universal “fair price”.';break;
+ case 'stoch':s=zone(64)+zone(185)+path('M45 197L95 157L145 78L195 60L245 113L295 150L345 188L395 152L465 73')+path('M45 205L95 182L145 126L195 86L245 84L295 108L345 150L395 174L465 137','reference')+text(50,48,'%K / smoothed %D')+text(50,227,'Position within recent high-low range');caption='Stochastic readings can stay near an extreme during a persistent trend.';break;
+ case 'cci':s=path('M45 140L95 95L145 58L195 118L245 170L295 219L345 153L395 88L465 107')+path('M45 70H465M45 145H465M45 215H465','reference')+text(48,59,'+100')+text(48,135,'0')+text(48,239,'−100');caption='CCI is unbounded; ±100 are conventional reference levels, not hard limits.';break;
+ case 'fib':s=path('M65 216L155 160L220 173L285 95L335 112L420 36')+path('M70 105H460M70 126H460M70 147H460','reference')+text(80,97,'38.2%: 112.36')+text(80,121,'50%: 110.00')+text(80,169,'61.8%: 107.64')+text(270,241,'Low 100 → high 120');caption='Up-move retracements are measured down from the high; 50% is conventional, not a Fibonacci ratio.';break;
+ case 'waves':s=path('M45 222L105 141L155 180L240 45L290 93L350 26L395 121L425 87L465 173')+text(100,130,'1')+text(151,202,'2')+text(235,34,'3')+text(285,115,'4')+text(346,17,'5')+text(389,143,'A')+text(419,76,'B')+text(459,195,'C');caption='Idealized impulse and zigzag correction; real labels have competing alternatives.';break;
+ case 'profile':s=[1,3,5,7,9,7,5,2].map((n,i)=>`<rect x="55" y="${35+i*24}" width="${n*18}" height="18" fill="var(--accent)" opacity=".65"/>`).join('')+[2,4,6,10,8,6,3,1].map((n,i)=>`<rect x="290" y="${35+i*24}" width="${n*14}" height="18" fill="var(--gold)" opacity=".7"/>`).join('')+text(52,22,'TPO: time visits')+text(287,22,'Volume: traded size')+text(55,254,'Same price rows; different measures');caption='Profiles bin observations by price. More time at a price does not necessarily mean more traded volume.';break;
+ case 'volume':s=path('M45 125L105 100L165 137L225 83L285 109L345 51L405 76L465 38')+[60,120,180,240,300,360,420].map((x,i)=>`<rect x="${x}" y="${232-[35,65,40,85,55,95,70][i]}" width="28" height="${[35,65,40,85,55,95,70][i]}" fill="var(--gold)" opacity=".65"/>`).join('')+text(48,30,'Price and volume by interval')+text(315,253,'Coverage matters');caption='Volume bars are synthetic. Actual exchange volume and broker tick counts are different data.';break;
+ case 'orderflow':s=text(50,30,'Price')+text(190,30,'At bid')+text(330,30,'At ask')+[[103,20,50],[102,35,70],[101,55,40],[100,60,25]].map((r,i)=>text(50,75+i*38,String(r[0]))+`<rect x="180" y="${55+i*38}" width="${r[1]}" height="23" fill="var(--red)"/><rect x="320" y="${55+i*38}" width="${r[2]}" height="23" fill="var(--accent)"/>`+text(245,74+i*38,String(r[1]))+text(400,74+i*38,String(r[2]))).join('')+text(50,245,'Ask 185 − bid 170 = delta +15');caption='Venue-classified executed volume, not a count of buyers minus sellers; every trade has both.';break;
+ default:s=path('M45 210L110 166L170 179L235 110L295 126L360 63L420 86L465 46')+text(50,35,'Context → setup → trigger → invalidation');caption='A repeatable explanation matters more than collecting chart tools.';
+ }
+ return svgFrame(s,caption,caption);
+}
+add(0,'Technical analysis of financial markets','Read price itself. Turn chart observations into a repeatable, explainable process—not a collection of indicators.',[
+ ['The premise','What buyers and sellers have already done may contain information about what happens next. Technical analysis studies that evidence; it does not establish certainty.'],
+ ['The course','Seven modules move from charts and price action to patterns, indicators, Fibonacci / Elliott waves, and profiles. Each tool is one approach among several.'],
+ ['The outcome','Explain context, every hypothetical entry and exit, invalidation, risk and costs on the chart. Four labs, seven quizzes and a final process exercise support practice.']
+],'chart','Education only; not individualized advice. All examples are hypothetical. Trading can lose money, including rapid leveraged losses.');
+add(0,'How to learn this course','A chart annotation is a testable hypothesis, not a statement of what must happen.',[
+ ['Observe first','Name the market, instrument, data source, timezone and timeframe. Distinguish completed bars from a still-forming bar.'],
+ ['Work in layers','Regime → higher timeframe → location → setup → trigger. Then define what would invalidate the idea before considering an entry.'],
+ ['Practice without execution','Change lab inputs, explain quiz answers and write the final plan. Revisit the same synthetic example with an alternative interpretation.']
+],'timeframes','No accuracy rate is implied. Backtests can be biased; demo fills may not match live liquidity, gaps or slippage.');
+add(1,'Charts and timeframes','A chart is a chosen representation of a chosen dataset over a chosen interval.',[
+ ['Learning sequence','Compare chart types; read OHLC; choose a timeframe; reconcile multiple timeframes; understand session context.'],
+ ['Data contract','Know bid, ask, mid or last-trade prices; timezone; adjusted versus unadjusted history; venue; missing bars and session filters.'],
+ ['A practical habit','State “this is a completed 1-hour candle on this feed” rather than “the market formed a pattern.” Feeds and aggregation can disagree.']
+],'chart','A chart does not reveal all orders or participant intent. Price-only tools cannot identify who traded.');
+add(1,'Types of trading charts','Different displays preserve different information.',[
+ ['Line chart','Usually joins closes. Useful for broad structure, but hides highs, lows and the intrabar path. Specify the selected price source.'],
+ ['OHLC bars and candles','Both show open, high, low and close. Candles emphasize the body; an OHLC bar uses an open tick on the left and close tick on the right.'],
+ ['Derived displays','Heikin-Ashi averages transform prices; Renko depends on brick settings and construction. They can clarify structure but are not exact executable prices.']
+],'types','Choose a standard time-based chart for learning and execution references. Do not compare pattern signals from different chart constructions as if they were identical.');
+add(1,'Candlestick anatomy: OHLC, body and wicks','A candle summarizes an interval; it does not show the order of every price visit.',[
+ ['Four values','Open is the first observation; high and low are the extremes; close is the last. Require low ≤ open / close ≤ high.'],
+ ['Body and wicks','Body = |close − open|. Upper wick = high − max(open, close); lower wick = min(open, close) − low. Range = high − low.'],
+ ['Interpret carefully','A higher close than open is bullish for that interval, not necessarily for the next. Two candles with the same OHLC can have different intrabar paths.']
+],'ohlc','Color conventions vary by platform. Only a completed candle has final OHLC values.');
+lab(1,'Lab · build a valid candle','Edit synthetic OHLC prices. The lab checks consistency before drawing the body and wicks.','ohlc');
+add(1,'Trading timeframes: fit the trading style','A timeframe is the duration of a bar, not a required holding period.',[
+ ['Match the decision pace','Scalping often uses minute bars; day trading may use 5–60 minutes; swing trading often uses hours / days; position trading may use days / weeks. These are examples, not rules.'],
+ ['Choose before testing','Consider available attention, overnight exposure, typical movement, spread relative to range and expected trade frequency. Smaller bars are often more sensitive to noise and costs.'],
+ ['Keep the comparison fair','An MA period of 20 bars is 20 hours on H1 but 20 days on D1. Compare horizon and completed observations, not only parameter numbers.']
+],'timeframes','Faster charts do not guarantee earlier profitable entries. Changing timeframes to rescue an invalid idea is not a process.');
+add(1,'Multiple timeframe analysis','Use a small, predefined hierarchy rather than searching until you find agreement.',[
+ ['Context','Example: daily chart for regime and major zones; 4-hour chart for setup location; 1-hour chart for a completed trigger.'],
+ ['Resolve conflict','A lower-timeframe decline can be a pullback within a higher-timeframe uptrend. Decide whether the plan is trend-following, countertrend or no trade.'],
+ ['Align observations','Compare bars available at the same decision time. Do not use the final close of an unfinished daily candle in an intraday backtest.']
+],'timeframes','Related timeframes share prices and are not independent confirmation. Use fewer layers if extra detail makes decisions inconsistent.');
+add(1,'Forex trading hours and sessions','OTC forex typically operates across weekday financial centers; activity is not uniform.',[
+ ['Approximate UTC examples','Tokyo ~00:00–09:00, London ~08:00–17:00 and New York ~13:00–22:00 in standard-time conventions. Sydney is often ~22:00–07:00, shifting with Australian daylight saving.'],
+ ['Dates and geography matter','London and New York usually shift one hour earlier in UTC during local DST, on different transition dates. Tokyo does not observe DST. There is no single universal session schedule.'],
+ ['Market conditions','Overlaps may increase activity. Holidays, news releases, rollover and weekend reopenings can alter spreads, liquidity and gaps. Check your broker calendar and local timezone.']
+],'sessions','These windows are illustrative, not exact venue opening hours or promised liquidity. A 24-hour weekday market does not mean uninterrupted executable prices.');
+quiz(1,'Checkpoint · charts and timeframes',[
+ ['A candle has O 100, H 110, L 94, C 106. Its lower wick is…',['6','4','12'],0,'The lower body edge is min(100,106)=100. Lower wick = 100−94 = 6; body is also 6, but for a different reason.'],
+ ['A 1-hour decline within a daily uptrend means…',['The daily trend must be wrong','The observations can coexist at different horizons','Two independent confirmations exist'],1,'A lower-timeframe move may be a pullback. Define the hierarchy and whether countertrend exposure is allowed.'],
+ ['London hours in UTC are…',['Fixed all year worldwide','Identical to Tokyo','Date-dependent because local DST and calendars matter'],2,'Typical standard-time and daylight-saving windows differ. Check the relevant date, location and trading provider.']
+]);
+add(2,'Basic price action trading','Read swings, boundaries and reactions before applying a tool.',[
+ ['Observe structure','Mark selected swing highs and lows, prior reaction zones and whether price is trending, ranging or transitioning.'],
+ ['Turn it into a rule','Specify a setup location, a completed trigger, an invalidation condition and an exit idea. An annotation alone is not an entry.'],
+ ['Allow no trade','Ambiguous structure, unavailable data or unfavorable costs can justify waiting. More annotations do not make the inference stronger.']
+],'trend','All chart boundaries are estimates. Judge a rule on consistent observations, not a hand-picked attractive example.');
+add(2,'Support and resistance','Prior reactions suggest locations where behavior may change, not walls price cannot cross.',[
+ ['Support / resistance','Support is an area where declines previously stalled; resistance is where rises previously stalled. Use zones when reactions are dispersed.'],
+ ['Build a zone','Identify meaningful swings on the context timeframe. Predefine width using nearby reactions or volatility; avoid expanding it after a loss.'],
+ ['Role reversal','A former resistance area may act as support after a break and retest, and vice versa. Confirm the response; a first touch is not proof.']
+],'zones','Repeated tests can strengthen visibility or consume available liquidity. A chart alone cannot tell which mechanism dominates.');
+add(2,'Supply and demand trading','This approach marks bases or origins of sharp moves as candidate reaction zones.',[
+ ['Identify the hypothesis','Look for a pause / base followed by a decisive departure. Outline proximal and distal zone edges consistently.'],
+ ['Evaluate the revisit','Inspect higher-timeframe location, time since formation, prior retests, and whether a new reaction actually appears. Choose wick or body boundaries in advance.'],
+ ['Distinguish concepts','A drawn supply / demand zone is inferred from price. It is not the visible order book, nor evidence that unfilled institutional orders remain there.']
+],'supply','“Fresh” zones and strong departures are descriptive filters, not guaranteed edge. Gaps may leave no fill at the intended price.');
+add(2,'Trendlines from swing highs and lows','Connect comparable pivots and apply one consistent definition of a swing.',[
+ ['Uptrend line','Connect selected rising swing lows; extend it forward. A downtrend line connects selected falling swing highs. Two points define a line; further touches test it.'],
+ ['Avoid hindsight','A swing requiring bars on both sides becomes known only after those later bars. Do not backdate an entry to the pivot itself.'],
+ ['Use with structure','A steep line is easier to break. Distinguish a line break from a change in swing structure; linear versus logarithmic scale changes geometry.']
+],'trend','Do not force the line through every wick. Trendlines and swing selection are subjective; predefine tolerance and timeframe.');
+add(2,'Market environment: ranges versus trends','The same setup can behave differently in a different regime.',[
+ ['Trend','An uptrend has a sequence of higher highs and higher lows; a downtrend has lower highs and lower lows. Real swings are irregular.'],
+ ['Range','Repeated tests contain price between approximate boundaries. Direction inside the range can still trend on a smaller timeframe.'],
+ ['Transition','Overlapping swings, failed breaks and changing volatility can signal uncertainty. A regime label is a working classification, not a permanent fact.']
+],'range','A range is not automatically a safe mean-reversion opportunity. Its next boundary test can be the one that breaks.');
+add(2,'Price reactions: pullback and breakout','Describe the event first; then choose how it affects the hypothesis.',[
+ ['Pullback','A temporary move against an established trend. Look for a response at a prior swing / zone without assuming the trend will resume.'],
+ ['Breakout','Price moves beyond a predefined boundary. A chosen close criterion and follow-through help distinguish an excursion from sustained movement.'],
+ ['Retest','Price returns to the broken boundary. A retest can hold, fail or never happen. Waiting for it trades earlier entry for more evidence and may miss a move.']
+],'breakout','An entry trigger could be a completed close beyond a zone plus a predefined retest response. This is a practice rule, not a recommendation.');
+add(2,'Price reactions: fakeout and invalidation','A failed break is a sequence, not a prediction made from one wick.',[
+ ['Fakeout','A move beyond the boundary followed by a return inside. The exact definition may require a close back inside, time limit or failed retest.'],
+ ['Invalidation','State what contradicts the setup: for example, a completed close back below the broken zone within two bars. Define it before seeing the outcome.'],
+ ['Execution reality','A protective stop is an order, not guaranteed protection at one price. Gaps, thin liquidity and slippage can produce a worse fill. Stop-limit orders can fail to fill.']
+],'fakeout','A correct chart interpretation can still lose after costs. Estimate spread, commissions, financing and adverse execution.');
+lab(2,'Lab · classify the reaction','Three completed-bar scenarios share a resistance zone at 100–102. Apply the stated rule, then compare alternatives.','scenario');
+quiz(2,'Checkpoint · price action',[
+ ['A resistance zone is best understood as…',['A guaranteed ceiling','A location to test a reaction hypothesis','Proof of resting sell orders'],1,'Prior price reactions identify a location, not a guaranteed barrier or direct observation of unfilled orders.'],
+ ['Price closes above 102, then closes at 99. Under a close-back-inside rule…',['The breakout is still confirmed forever','This is evidence of a failed break','The next move must be down'],1,'Return inside contradicts sustained acceptance under this rule. It does not guarantee the next direction.'],
+ ['A stop at 98 guarantees a maximum exit price loss at 98.',['True','Only for every forex pair','False'],2,'Stops can slip or gap. Stop-limit orders constrain price but may not execute. Position risk must consider these limitations.']
+]);
+add(3,'Candlestick patterns','Candle formations summarize short-term behavior at a chosen location.',[
+ ['Learning sequence','Start with body / wick relationships. Study doji, hammer, engulfing, shooting star, evening star and morning star in trend and zone context.'],
+ ['A usable checklist','Prior move → location → completed formation → follow-through criterion → invalidation → cost-aware risk. Define the observation window.'],
+ ['Not isolated signals','A tiny hammer in midrange differs from a large rejection at an established boundary. Absolute shape matters less than relative size and context.']
+],'candles','Every formation is probabilistic. Different textbooks and platforms use different thresholds; choose one consistent definition.');
+add(3,'Candlestick patterns explained','Separate shape, context and confirmation; they are different claims.',[
+ ['Shape','One, two or three completed candles meet defined body / wick relationships. Use recent range as a size reference.'],
+ ['Context','A supposed reversal pattern needs a preceding directional move. A reversal of a minor pullback need not reverse the larger trend.'],
+ ['Confirmation / failure','A later close beyond a chosen formation boundary can be a trigger; a close beyond its opposite extreme can invalidate. Waiting can worsen reward-to-risk or miss the move.']
+],'zones','A candle’s high and low do not reveal whether a hypothetical target or stop would have been hit first within that same bar.');
+add(3,'Doji: types, signals and reading','Open and close are near each other; price may still have traveled widely.',[
+ ['Types','Long-legged: sizable wicks both ways. Dragonfly: close / open near the high with a long lower wick. Gravestone: near the low with a long upper wick.'],
+ ['Meaning in context','A doji can describe indecision or temporary balance. After an extended move at a zone, it may justify watching for a response, not declaring a reversal.'],
+ ['Define “near”','For practice, a body no larger than 10% of range is one possible threshold, not a universal rule. A flat zero-range bar has no meaningful wick structure.']
+],'doji','Illiquid trading and small ranges can produce many doji. Require adequate movement relative to transaction costs.');
+add(3,'Hammer: pattern, signals and a trade hypothesis','A small body near the high and a long lower wick is studied after a decline.',[
+ ['Recognition','A common practice definition uses lower wick ≥2× body, a short upper wick and body near the top. Exact cutoffs vary.'],
+ ['Context and trigger','At a support area after a decline, a later completed close above the hammer high can be a practice trigger. It may arrive too late for favorable risk.'],
+ ['Failure and exit','A breach / chosen close below the hammer low undermines rejection. A nearby resistance zone can inform an exit estimate; calculate costs and position risk first.']
+],'hammer','The same shape after a rise is often called a hanging man, with a different context. A long wick alone does not justify a trade.');
+add(3,'Engulfing: bullish and bearish','The second candle’s real body contains the first candle’s real body.',[
+ ['Bullish model','After a decline, a down-body candle is followed by an up body opening at / below the first close and closing at / above the first open.'],
+ ['Bearish model','After a rise, an up-body candle is followed by a down body opening at / above the first close and closing at / below the first open.'],
+ ['Use the location','Study the response at a zone and define equality tolerance, trigger and failure extreme. A very large engulfing candle may imply an impractically wide stop distance.']
+],'engulf','Body engulfing does not require wick engulfing. Continuous markets can have equal opens / closes; strict gap definitions can exclude many examples.');
+add(3,'Shooting star candlestick pattern','A long upper wick and small body near the low is studied after a rise.',[
+ ['Recognition','A common definition uses upper wick ≥2× body, little lower wick and a small body near the low. Candle color is secondary.'],
+ ['Trade hypothesis','At resistance after an advance, a later close below its low can be a practice bearish trigger; a move beyond its high can contradict rejection.'],
+ ['Context changes the name','A similar shape after a decline may be called an inverted hammer. The label describes a possible reversal attempt, not evidence of who placed orders.']
+],'shooting','Rejecting higher prices for one interval does not mean sellers will dominate the next. Countertrend entries can face strong larger-timeframe momentum.');
+add(3,'Evening star: three-candle reversal model','An advance loses momentum, then price closes meaningfully into the first body.',[
+ ['Sequence','Long bullish body → smaller body near its upper area → bearish body recovering downward into the first body. A common stronger criterion is below its midpoint.'],
+ ['Gap conventions','Classical equity definitions often use gaps around the middle candle. In continuous markets, relaxed variants exist; label the variant rather than pretending a gap occurred.'],
+ ['Plan and invalidate','Resistance context and follow-through below the formation can support a hypothesis. A move beyond the formation high challenges it; nearby support constrains room.']
+],'evening','Three candles are not three independent confirmations. They summarize one short price sequence.');
+add(3,'Morning star: three-candle reversal model','A decline pauses, then price recovers meaningfully into the first body.',[
+ ['Sequence','Long bearish body → smaller body near its lower area → bullish body recovering into the first body. A common stronger criterion is above its midpoint.'],
+ ['Context','Support and an extended decline can make the formation worth watching. In a powerful downtrend it may still fail. Specify whether gap rules are relaxed.'],
+ ['Plan and invalidate','A completed follow-through above the formation can be a practice trigger; movement below its low can invalidate. Estimate exit room to resistance before sizing.']
+],'morning','Do not label the third candle before it closes. News gaps and spreads can make execution differ from the drawn setup.');
+add(3,'From a candle label to an explanation','Prefer one coherent rule over a catalog of names.',[
+ ['Synthetic example','Support 94–96; decline into it; hammer low 94, high 100. A hypothetical trigger requires a later close above 100, not merely an intrabar touch.'],
+ ['Describe the contradiction','A close below 94 contradicts this rejection hypothesis. A protective stop and the analytical close-based invalidation are related but not identical.'],
+ ['Account for tradeoffs','A trigger near 104 with nearby resistance at 106 offers little room relative to the 94 low. “Good pattern” does not imply acceptable risk / reward.']
+],'hammer','The example is a reasoning exercise, not a recommendation. Avoid assuming fills at completed close prices without modeling execution.');
+quiz(3,'Checkpoint · candlesticks',[
+ ['A doji at midrange by itself means…',['A reversal is guaranteed','The close and open are near each other; context is still needed','Buyers were absent'],1,'A doji describes a small real body. It says little about the next interval without location, prior movement and a rule.'],
+ ['Bullish body engulfing requires…',['The second body to cover the first body','Every second wick to exceed every first wick','A fixed profit target'],0,'Real-body containment is the defining relationship. Wick engulfing is a different, stricter condition.'],
+ ['A shooting-star-shaped candle after a decline is…',['Automatically a sell','Proof of distribution','Different in context; often called an inverted hammer'],2,'Shape and context jointly determine the conventional label. Neither label guarantees a reversal.']
+]);
+add(4,'Chart patterns','Multi-swing formations organize price behavior over longer sequences.',[
+ ['Learning sequence','Double tops / bottoms, head and shoulders, triangles / wedges / flags, cup and handle, pivot references, harmonic geometry and Wyckoff phase models.'],
+ ['Before drawing','Name the prior regime, timeframe, selected pivots, boundaries and completion criterion. Leave room for alternative interpretations.'],
+ ['After drawing','A completed boundary break may support a hypothesis; invalidation and target estimates belong to that hypothesis, not the shape alone.']
+],'double','These are schematic models, not guaranteed predictions. Many incomplete patterns disappear as new bars form.');
+add(4,'Price formations: how to use them','A pattern is a compact description of swings and boundaries.',[
+ ['Reversal / continuation','Reversal models challenge a preceding trend; continuation models describe a pause. Their eventual outcomes can contradict the category.'],
+ ['Completion','Predefine whether completion requires a close beyond a neckline / boundary, minimum distance, volume context or a retest. Do not alter the rule after observing results.'],
+ ['Execution','A break entry, retest entry and no-trade decision have different evidence, timing and risk. A target is a potential exit reference, not promised profit.']
+],'triangle','Pattern selection is vulnerable to hindsight and overfitting. Test the same detection rules on unseen data.');
+add(4,'Double top and double bottom','Two separated tests fail to extend the prior trend; a neckline break is the usual completion reference.',[
+ ['Double top','After an advance, two comparable peaks are separated by a trough. The trough defines the neckline; a completed break below it supports the reversal hypothesis.'],
+ ['Double bottom','Mirror the structure after a decline: two lows separated by a rebound high; a break above that high is the completion reference.'],
+ ['Hypothetical dimensions','Peaks 120, trough 110: height 10; projected downside reference after a neckline break is 100. A return above the peaks can invalidate the model.']
+],'double','Comparable does not mean exact equality. The measured move is an estimate and may not be reached; intervening zones matter.');
+add(4,'Head and shoulders reversal signal','A higher middle peak is flanked by lower shoulders after an uptrend.',[
+ ['Identify','Left shoulder → trough → head → trough → right shoulder. Connect the troughs for the neckline, which may slope. Inverse head and shoulders mirrors it.'],
+ ['Completion and alternative','A break below the neckline can support reversal; until then, the larger uptrend may remain intact. A right shoulder that becomes a new high changes the structure.'],
+ ['Target / failure','Estimate head-to-neckline height near the head and project from the break, with care for slope. A chosen return above the right shoulder / head can invalidate.']
+],'hs','Shoulders need not be symmetric. Sloping necklines make measurement and timing subjective; label the exact rule used.');
+add(4,'Triangles: contracting price boundaries','Ascending, descending and symmetrical triangles describe different boundary slopes.',[
+ ['Structures','Ascending: flat upper boundary and rising lows. Descending: flat lower boundary and falling highs. Symmetrical: falling highs and rising lows.'],
+ ['Hypothesis','Contraction can precede expansion but does not choose direction with certainty. A completed break and predefined failure condition are more useful than guessing at the apex.'],
+ ['Estimate','A common measured reference uses the broadest vertical height projected from the break. Late-apex breaks, retests and intervening zones complicate the estimate.']
+],'triangle','Triangles are often taught as continuation patterns but can reverse. Do not assume the nominal bias defeats contradictory price action.');
+add(4,'Wedges and flags: pauses, not promises','Boundary shape and the preceding move matter.',[
+ ['Wedge','Both boundaries slope in the same direction while converging. Rising / falling wedges can accompany continuation or reversal; context is essential.'],
+ ['Flag / pennant','A sharp pole followed by a small channel is a flag; a small contracting pause is a pennant. The pause often leans against the prior move.'],
+ ['Hypothetical plan','Choose a completed break criterion and failure beyond the opposite boundary. A pole-length projection is an estimate, not a reason to ignore nearer support / resistance.']
+],'flag','“Continuation” is a category, not an outcome guarantee. A pause that grows large or breaks the opposite way challenges the model.');
+add(4,'Cup and handle pattern','A rounded base returns toward a prior rim, followed by a smaller pullback.',[
+ ['Identify','A gradual U-shaped recovery, then a handle usually in the upper part of the cup. A very deep handle weakens the conventional continuation interpretation.'],
+ ['Completion','A break above the rim / handle resistance can support the hypothesis. Rounded recovery takes time; do not force a V-shaped rebound into this label.'],
+ ['Estimate and failure','Cup depth projected above the rim is a common target reference. A return deep into the cup or beyond a chosen handle low can invalidate the setup.']
+],'cup','Scale, duration and handle thresholds vary. A recognizable cup can still fail, especially against adverse broader context.');
+add(4,'Pivot points: calculate and choose the session','Classical pivots are arithmetic references from a prior period, not observed order concentrations.',[
+ ['Classical formula','P = (H + L + C) / 3. R1 = 2P − L; S1 = 2P − H. R2 = P + (H − L); S2 = P − (H − L).'],
+ ['Worked example','Prior H 110, L 90, C 100 gives P 100; R1 110; S1 90; R2 120; S2 80. Open is not used in this classical formula.'],
+ ['Reference choice','Choose the prior regular session, full 24-hour day or another defined period and timezone. Different session cuts and pivot variants produce different levels.']
+],'pivot','Do not mix classical, Fibonacci and other pivot formulas. A touch is a location observation, not automatic support or resistance.');
+add(4,'Harmonic patterns: approximate ratios','Harmonic approaches compare the relative lengths of selected X-A-B-C-D swings.',[
+ ['Measure','For a named model, test each required retracement / extension using absolute swing lengths. Select completed pivots and a ratio tolerance before scanning.'],
+ ['Example, not full validation','A Gartley-style model often places B near a 61.8% retracement of XA and D near a 78.6% retracement of XA; BC and CD constraints also matter. These two checks alone do not validate it.'],
+ ['Practical use','A potential reversal zone is an area to observe response. Add a trigger and invalidation; do not treat precise-looking ratios as proof of a causal mechanism.']
+],'harmonic','Families and definitions differ. Ratios are approximate, anchor selection is subjective, and pattern fitting can overfit noise.');
+add(4,'Wyckoff: accumulation and distribution','A phase model interprets ranges within broader market cycles.',[
+ ['Cycle model','Accumulation range → markup → distribution range → markdown is a schematic sequence. A real range may be reaccumulation, redistribution or neither.'],
+ ['Events to observe','Climaxes, automatic reactions, secondary tests, springs / upthrusts and signs of strength / weakness describe possible price-volume events. A spring is not mandatory.'],
+ ['Test the interpretation','Use subsequent acceptance outside a range, retests and relevant volume to evaluate the label. Keep an alternative scenario for a failed break or continued range.']
+],'wyckoff','Phase labels are subjective and not proof of institutional intent. Apparent “absorption” from a chart cannot identify who traded or their purpose.');
+add(4,'Measured moves and failure scenarios','Projection arithmetic is easy; outcome uncertainty remains.',[
+ ['One calculation','Double-top peaks 120, neckline 110: height 10; downside reference 110−10=100. This is not a statistical expected price.'],
+ ['Check the route','A support zone at 106 may be reached before the reference at 100. Plan whether to exit, reduce or reassess there; do not invent the rule midtrade.'],
+ ['Check failure','If price closes back above the neckline after a break, the rule may invalidate or require reassessment. Analytical invalidation does not guarantee a stop fill.']
+],'double','Use targets as conditional planning references. Gaps, costs and slippage can dominate the geometry.');
+quiz(4,'Checkpoint · chart patterns',[
+ ['Classical pivots for H 110, L 90, C 100 give R2…',['110','120','90'],1,'P=100 and range=20. R2=P+range=120. The result depends on the chosen prior period and formula.'],
+ ['A symmetrical triangle guarantees…',['An upward break','A downward break','Neither direction'],2,'Contraction describes structure. Break direction and sustained follow-through are uncertain.'],
+ ['A Wyckoff accumulation label proves…',['Institutional buying intent','A working interpretation only','A required spring'],1,'Price-volume events can support a hypothesis but do not prove participant identity or intent. Springs are not mandatory.']
+]);
+add(5,'Indicators and oscillators','Transformations of price and sometimes volume can summarize conditions.',[
+ ['Core ideas','Understand period, source, smoothing, trend / momentum / volatility distinctions and what each calculation leaves out.'],
+ ['Covered tools','MA, ATR, Bollinger Bands, Parabolic SAR, RSI, VWAP, MACD, Stochastic, CCI and Keltner Channels, followed by disciplined use and risks.'],
+ ['Use sparingly','Start with a specific question: trend direction, recent movement, close position or volatility? Select a tool to answer it rather than adding every available overlay.']
+],'ma','Indicators do not create new independent price evidence. Related indicators can agree simply because they transform the same inputs.');
+add(5,'Technical indicators: period, source and calculation','Parameters define the observation—not just the appearance.',[
+ ['Period / source','A period of 14 means 14 bars, not 14 days on every chart. Source may be close, median (H+L)/2 or typical price (H+L+C)/3.'],
+ ['Smoothing','SMA weights the window equally. EMA weights recent data more with α=2/(n+1). Wilder smoothing typically uses α=1/n; initialization also matters.'],
+ ['Reproducibility','Specify source, period, smoothing, session reset, warm-up and whether a bar has closed. Defaults can differ between platforms.']
+],'ma','Insufficient warm-up, feed changes and repainting / look-ahead calculations can make displayed history misleading.');
+add(5,'Key technical indicators explained','Choose tools by the question they address.',[
+ ['Trend','MA, MACD and SAR can summarize directional persistence or changes. They lag and can whipsaw.'],
+ ['Momentum / location','RSI, Stochastic and CCI describe recent changes or location relative to a window. “Extreme” does not mean “must reverse.”'],
+ ['Volatility / benchmark','ATR, Bollinger and Keltner quantify range / dispersion; VWAP is a volume-weighted price benchmark. Volatility is not direction.']
+],'bands','One trend tool plus one volatility tool may answer different questions; that still does not make a signal statistically independent.');
+add(5,'Moving average (MA)','A smoothed price reference helps describe trend and distance from recent prices.',[
+ ['SMA','SMA(n) = sum of the last n selected prices / n. Closes 100, 102, 104 produce a 3-bar SMA of 102.'],
+ ['EMA','EMA = α×current price + (1−α)×previous EMA, α=2/(n+1). With n=3, previous EMA 102 and new close 106, next EMA is 104. State the seed rule.'],
+ ['Interpretation','Slope, price relative to MA and fast / slow crosses are descriptive rules. A shorter period reacts faster but typically increases noise and whipsaws.']
+],'ma','MA support is not a physical barrier. Crosses occur after price changes and often fail in ranges.');
+add(5,'ATR: average true range','ATR measures recent movement magnitude, including gaps—not directional bias.',[
+ ['True range','TR = max(H−L, |H−previous C|, |L−previous C|). Current H 108, L 103, previous C 100 gives max(5,8,3)=8.'],
+ ['Wilder ATR','Seed with the mean of the first n true ranges; next ATR = ((n−1)×prior ATR + new TR)/n. With n=14, prior 2, new TR 3: next ATR ≈2.0714.'],
+ ['Use','Compare movement with spread, normalize distances or define volatility-based exit hypotheses. ATR is in price units and changes with timeframe.']
+],'atr','High ATR does not mean “buy” or “sell.” A multiple of ATR is not a guaranteed worst-case loss or sufficient stop distance.');
+add(5,'Bollinger Bands','A moving-average center and standard-deviation envelope describe dispersion.',[
+ ['Common convention','Middle = 20-bar SMA of closes; upper / lower = middle ±2×20-bar standard deviation. Source, variance convention and settings can vary.'],
+ ['Example','If middle 100 and standard deviation 2, bands are 104 and 96. Narrowing bands describe lower recent dispersion, not a guaranteed impending break.'],
+ ['Context','Price can “walk” an outer band during trends. A touch alone is not an automatic fade; a squeeze alone does not select a direction.']
+],'bands','Financial returns are not reliably normal or independent. “Two deviations” does not guarantee 95% containment or a fixed reversal probability.');
+add(5,'Parabolic SAR: stop-and-reverse','A trailing reference accelerates during an assumed trend and switches side after a crossing.',[
+ ['Mechanism','Candidate SAR = prior SAR + AF×(EP−prior SAR). EP tracks a trend extreme; AF commonly starts at .02 and increases to a .20 cap when new extremes occur.'],
+ ['Implementation details','Typical algorithms constrain candidate SAR using prior highs / lows and reset on reversal. Initialization, clamp and reversal rules differ by platform.'],
+ ['Use and limits','Dots can inform a trailing-stop hypothesis in persistent trends. Repeated crosses in ranges produce whipsaws; a dot is not a guaranteed executable exit price.']
+],'sar','“Stop-and-reverse” names the calculation, not an instruction to reverse every position. Model transaction costs and gaps.');
+add(5,'Trading oscillators: RSI, Stochastic and MACD','Three different calculations are often grouped together; their scales are not the same.',[
+ ['RSI','A 0–100 measure of smoothed gains relative to losses. Conventional 70 / 30 levels describe stretched conditions.'],
+ ['Stochastic','A 0–100 measure of the close’s position within recent high / low extremes. It is not the same as RSI.'],
+ ['MACD','Fast EMA minus slow EMA, with a signal EMA and difference histogram. It is unbounded and in price units, not a 0–100 oscillator.']
+],'rsi','Combining all three can duplicate momentum information. Agreement is not three independent votes.');
+add(5,'Relative Strength Index (RSI)','RSI compares average positive and negative close-to-close changes.',[
+ ['Calculation','Change = current close−previous close; gain=max(change,0), loss=max(−change,0). RS=average gain/average loss; RSI=100−100/(1+RS).'],
+ ['Common smoothing','For Wilder RSI, seed averages from the first n changes, then update each with ((n−1)×previous average + new value)/n. n changes require n+1 closes.'],
+ ['Interpretation','70 / 30 are conventions, not reversal commands. Trends can keep RSI extreme. Divergence is a weakening-momentum hypothesis, not a timed entry.']
+],'rsi','Zero-loss rising series yields 100; zero-gain falling series yields 0. An entirely flat series is mathematically 0/0; platforms use differing neutral conventions.');
+lab(5,'Lab · Wilder RSI from specified closes','Supply 3–40 synthetic closes and a period. The seed, recursive updates and flat-series convention are explicit.','rsi');
+add(5,'VWAP: volume-weighted average price','VWAP is a benchmark tied to an observation set and its volume coverage.',[
+ ['Formula','VWAP = Σ(price×volume)/Σvolume. With price / volume pairs (100,2), (110,1), VWAP=310/3≈103.33. Exact trade VWAP uses each execution price and size.'],
+ ['Bar approximation / anchor','A chart may use typical price×bar volume instead. Session VWAP resets each chosen session; anchored VWAP starts at a selected event. State which one you use.'],
+ ['Provenance','Exchange volume represents that venue’s trades. OTC forex tick counts are a broker-specific activity proxy, not consolidated global traded volume; crypto coverage is venue-specific too.']
+],'vwap','Price above VWAP does not automatically imply a good long. Tick-weighted proxies are not equivalent to actual traded-volume VWAP.');
+add(5,'MACD indicator','Compare two EMA horizons; then smooth their difference.',[
+ ['Common settings','MACD line = EMA12(close)−EMA26(close). Signal = EMA9(MACD line). Histogram = MACD−signal. Seeds and warm-up affect early values.'],
+ ['Read the components','Zero-line position compares the two price EMAs. A signal cross compares MACD with its own smoothing; a shrinking histogram describes a narrowing difference.'],
+ ['Context and scale','A signal cross can occur while MACD remains below zero. MACD is in price units, so absolute values are not directly comparable across differently priced assets.']
+],'macd','MACD is lagging and can repeatedly cross in ranges. Histogram divergence is not certainty of reversal.');
+add(5,'Stochastic oscillator','Locate the close inside the recent trading range.',[
+ ['Raw %K','%K=100×(C−lowest L over n bars)/(highest H over n bars−lowest L over n bars). If C=108, low=100, high=110, %K=80.'],
+ ['Smoothed variants','Fast %D often uses a 3-bar SMA of raw %K; slow Stochastic also smooths %K. Specify window and both smoothing settings.'],
+ ['Interpretation','80 / 20 are conventional levels. An extreme says the close is near a recent boundary; it can remain there while the trend persists.']
+],'stoch','If the entire window has high=low, the denominator is zero. Treat the value as undefined or document a platform convention; do not silently invent a signal.');
+add(5,'CCI: commodity channel index','Despite its name, CCI is used on many asset classes.',[
+ ['Formula','Typical price TP=(H+L+C)/3. CCI=(TP−SMA(TP,n))/(0.015×mean absolute deviation of TP from that SMA over n bars).'],
+ ['Worked reading','TP 103, mean 100, mean deviation 2 gives CCI=3/.03=100. The deviation here is mean absolute deviation, not standard deviation.'],
+ ['Interpretation','CCI is unbounded. ±100 are conventional reference levels for deviation / momentum, not guaranteed overbought / oversold reversal boundaries.']
+],'cci','Zero mean deviation makes the formula undefined; platform conventions differ. Settings and price source change the reading.');
+add(5,'Keltner Channels','A volatility envelope commonly combines an EMA center with ATR width.',[
+ ['Modern convention','One common version: EMA20(close) ±2×ATR10. There are multiple versions; specify price source, EMA length, ATR length and multiplier.'],
+ ['Example','Center 100 and ATR 3 with multiplier 2 gives upper 106 and lower 94. This differs from a standard-deviation Bollinger envelope.'],
+ ['Use','Assess trend, pullback location or volatility expansion with predefined rules. Price can follow an outer channel; touches are not automatic mean-reversion signals.']
+],'bands','Original Keltner formulations differ from modern ATR versions. Do not compare the name alone across platforms.');
+add(5,'How to use indicators the right way','Make each tool serve a question in the chart process.',[
+ ['Specify','Example: MA20 slope for trend context, ATR14 for distance normalization, completed price trigger at a prior zone. Record source and smoothing.'],
+ ['Avoid double counting','MA and MACD share price / EMA information. RSI and Stochastic can share momentum conditions. Agreement does not imply independent corroboration.'],
+ ['Evaluate','Test fixed rules across regimes and unseen periods; include costs, data warm-up and non-executable chart prices. Keep a simpler price-only baseline.']
+],'ma','A backtest edge can vanish out of sample. Optimizing many parameters and selecting the best historical run inflates apparent performance.');
+add(5,'Risks of technical indicators','Smooth and precise displays can create false confidence.',[
+ ['Lag / whipsaw','Smoothing reacts after changes; faster settings increase sensitivity. Ranges can generate repeated trend signals that fail.'],
+ ['Data / implementation','Repainting, future bars, missing history, different source prices and inadequate warm-up alter results. Use only information available at decision time.'],
+ ['Execution / overfitting','Spread, commissions, financing, gaps and slippage can erase a chart-based edge. Many correlated indicators add complexity without independent evidence.']
+],'fakeout','No parameter is universally best. Stop orders cannot guarantee a modeled loss bound.');
+quiz(5,'Checkpoint · indicators',[
+ ['H 108, L 103, previous close 100 gives true range…',['5','8','3'],1,'TR=max(108−103,|108−100|,|103−100|)=max(5,8,3)=8. It includes the gap and does not indicate direction.'],
+ ['RSI at 78 means…',['An automatic sell','Recent gains dominate under the chosen smoothing','A reversal is scheduled'],1,'An extreme summarizes recent movement. It can persist in a trend; context and a trigger are still needed.'],
+ ['MACD and an MA agreeing means…',['Two independent confirmations','Certainty','Potentially correlated evidence from price'],2,'Both use moving-average transformations of the same price data. Agreement is not statistical independence.'],
+ ['A forex tick-weighted VWAP is…',['Consolidated actual global forex volume VWAP','A broker-data proxy with a stated anchor','Identical on all feeds'],1,'Tick counts and their feed coverage are limited proxies. They are not a consolidated record of global traded size.']
+]);
+add(6,'Fibonacci and Elliott waves','Ratio grids and wave models offer alternative ways to structure a hypothesis.',[
+ ['Fibonacci','Choose swing anchors and direction, distinguish retracements from extensions and write the exact projection convention.'],
+ ['Elliott','Study impulse / corrective structure, hard constraints for a standard impulse and softer guidelines. Maintain alternative labels.'],
+ ['Integrate','Use these tools to define candidate zones or scenarios within existing context. They should not override contradictory price action or risk limits.']
+],'fib','Subjective anchors and labels can make hindsight convincing. Neither framework establishes a causal guarantee.');
+add(6,'Fibonacci trading: retracements','A retracement measures how much of a selected move has been given back.',[
+ ['Upward move','For low L to high H, range D=H−L. Retracement level at ratio r is H−rD. L=100, H=120: 38.2%=112.36, 50%=110, 61.8%=107.64.'],
+ ['Downward move','For high H to low L, retracement is L+rD. With the same anchors: 38.2%=107.64, 50%=110, 61.8%=112.36.'],
+ ['Anchor rules','Use identified completed swing extremes on a specified timeframe. Wick versus body choice changes levels. 50% is a conventional midpoint, not a Fibonacci sequence ratio.']
+],'fib','A zone near a ratio is a place to observe response, not an automatic entry. Selecting new anchors after failure changes the hypothesis.');
+add(6,'Fibonacci extensions: define the projection','Different tools use different anchors; state the convention.',[
+ ['Two-anchor extension','This course uses upward L+rD, downward H−rD, for r>1. With L=100, H=120: upward 127.2%=125.44; 161.8%=132.36.'],
+ ['Three-point alternative','Project an initial swing from a pullback endpoint C: upward C+rD or downward C−rD. These results differ from the two-anchor convention.'],
+ ['Planning use','Extensions provide possible exit references beyond the original swing. Check nearer zones, realistic movement and risk before using any target.']
+],'fib','Ratios are approximate conventions, not price magnets. Never mix two- and three-anchor projections without labeling the difference.');
+lab(6,'Lab · Fibonacci with explicit direction','Choose low and high anchors. Retracements are measured back from the endpoint; extensions use the two-anchor convention.','fib');
+add(6,'Elliott wave theory: impulse and corrective waves','A nested wave model offers a way to label directional and corrective sequences.',[
+ ['Standard impulse rules','Five waves: 1,3,5 move with the impulse; 2,4 correct. Wave 2 must not reach or pass wave 1’s start. Wave 3 is not the shortest of 1,3,5. Wave 4 does not overlap wave 1 territory in a standard impulse.'],
+ ['Corrections / exceptions','A zigzag is a common A-B-C correction; flats and triangles differ, so corrections are not always a simple three-leg shape. Diagonals are a separate model and can permit overlap.'],
+ ['Guidelines, not rules','Alternation between 2 and 4, Fibonacci proportions and channel relationships are tendencies, not hard requirements. Nested degree and alternate counts are subjective.']
+],'waves','A count can satisfy rules and still be wrong as a forecast. State what would invalidate each count; do not relabel endlessly to avoid failure.');
+quiz(6,'Checkpoint · Fibonacci and waves',[
+ ['Up move 100→120, 61.8% retracement is…',['112.36','107.64','132.36'],1,'Measure back from the high: 120−.618×20=107.64. 132.36 is a two-anchor upward 161.8% extension.'],
+ ['Two-anchor downward 127.2% extension for H 120, L 100 is…',['94.56','125.44','107.64'],0,'H−1.272×(H−L)=120−25.44=94.56. A three-point projection would require another anchor.'],
+ ['Which is a standard impulse rule rather than a guideline?',['Wave 2 and 4 must alternate perfectly','Wave 3 cannot be the shortest of 1,3,5','Every wave must match an exact Fibonacci ratio'],1,'The wave-3 length constraint is a standard impulse rule. Alternation and ratio relationships are guidelines; diagonals use different rules.']
+]);
+add(7,'Market profile and volume analysis','Where trading spent time and where size traded are different questions.',[
+ ['Learning sequence','Clarify volume and coverage; build a time-at-price TPO profile; compare volume-at-price; distinguish executed order flow from resting liquidity.'],
+ ['Data first','Name venue, instrument, session, price-bin size, observation intervals and whether volume means executed size or tick counts.'],
+ ['Use conditionally','Profiles describe distribution, acceptance and rejection hypotheses. They are not inherently predictive signals or evidence of participant identity.']
+],'profile','The same market with different session cuts, bins and data coverage can produce different profiles.');
+add(7,'Volume foundations and data limitations','Volume has meaning only after its unit and observation universe are known.',[
+ ['Executed volume','An exchange reports units / contracts traded on that venue. Each transaction has a buyer and seller; volume is not a headcount difference.'],
+ ['OTC forex / crypto','Forex tick volume counts activity on a broker feed, not consolidated actual global traded volume. Crypto volume is venue / product specific; aggregation can omit markets or include unreliable data.'],
+ ['Comparison','Compare like-for-like sessions and units. A large volume bar can accompany continuation, absorption or reversal; price response matters.']
+],'volume','A broker tick series may correlate with activity but cannot replace a consolidated trade record. Futures volume is not identical to OTC spot volume.');
+add(7,'Market Profile: TPO time at price','Traditional Market Profile counts time-price opportunities, not executed volume.',[
+ ['Construction','Split the session into time brackets, often 30 minutes, and price rows. A TPO records that a price row was visited during a bracket, usually once per bracket.'],
+ ['References','TPO point of control is the row with the most TPOs. A value area often encloses about 70% of TPOs; expansion / tie rules differ. Initial balance commonly uses the first two 30-minute brackets.'],
+ ['Interpretation','Repeated visits can suggest acceptance; sparse tails can suggest rejection. Compare the evolving profile with subsequent price response and prior-session context.']
+],'profile','TPO is an approximation of time visitation, not exact seconds spent at price and not volume. 70% is a convention, not a confidence interval.');
+add(7,'Volume profile: volume at price','Aggregate executed size into price bins over a chosen window.',[
+ ['Construction','A trade-based profile sums size at each price row. A bar-derived profile may allocate interval volume using assumptions, producing an approximation.'],
+ ['References','Volume POC is the highest-volume row. High-volume nodes describe concentrations; low-volume nodes describe sparse trading. Value area often contains roughly 70% of volume under a stated algorithm.'],
+ ['Conditional behavior','A high-volume node may coincide with acceptance; a low-volume zone may be crossed quickly or reject price. Neither response is guaranteed.']
+],'profile','Session versus fixed-range versus visible-range profiles differ. Binning and viewport changes can shift POC; volume POC need not equal TPO POC.');
+add(7,'Order flow: executed trades versus orders','Footprints, delta and depth are distinct observations with limited coverage.',[
+ ['Executed classification','A footprint may group volume at bid / ask by price. Delta is often ask-traded volume−bid-traded volume; classification methods and ambiguous trades affect it.'],
+ ['Resting liquidity','Depth shows displayed limit orders on a venue. Orders can be canceled; hidden liquidity and activity elsewhere are not fully visible. Depth is not executed volume.'],
+ ['Read with price','Positive delta with little upward progress can support an absorption hypothesis but does not prove it or institutional intent. OTC retail forex lacks a consolidated global footprint.']
+],'orderflow','Aggressor classification is not “buyers minus sellers.” Crypto and exchange footprints represent their supplied venues; off-venue activity is missing.');
+quiz(7,'Checkpoint · profiles and order flow',[
+ ['Traditional TPO Market Profile measures…',['Executed size at price','Time-bracket visits at price','Global buy orders'],1,'TPO records whether a price row traded during each time bracket. Volume profile measures size-at-price instead.'],
+ ['A volume POC must equal a TPO POC.',['True','False','Only with any 70% value area'],1,'Time visits and traded size can concentrate at different rows. Coverage, bins and sessions also influence both profiles.'],
+ ['Ask-traded 185 and bid-traded 170 produce delta…',['+15 under this convention','−15 under every convention','355 more buyers'],0,'Ask minus bid = +15. This labels aggressor-side executed volume on the covered venue; every trade still has both a buyer and seller.']
+]);
+add(8,'A repeatable chart process','Every hypothetical entry and exit should have an explanation on the chart.',[
+ ['1 · Context','Name instrument / feed / session, higher timeframe and regime. Mark relevant zones; state a competing interpretation.'],
+ ['2 · Decision','Describe setup, completed trigger and invalidation. Define exit references, time-based reassessment and the no-trade case.'],
+ ['3 · Risk and review','Size for planned loss distance with costs and stress for gaps / slippage. Check aggregate exposure. Journal the chart, rationale, actual fills and rule adherence.']
+],'chart','Regime → higher timeframe → context → setup → trigger → invalidation → exit → risk / costs → journal. No tool substitutes for this process.');
+slides.push({module:8,title:'Final exercise · explain the entire chart',lead:'Synthetic market: daily rising swings; H1 resistance 100–102; close at 103; retest trades 101–102 and closes 104; next resistance 110. Spread .2, round-trip fee .1 price-unit equivalent. No execution is requested.',exercise:true,diagram:'breakout'});
+add(8,'Finish with a hypothesis—not a prediction','A disciplined explanation can be evaluated even when an individual trade loses.',[
+ ['Keep','One chart process, documented definitions, data provenance, alternative scenarios and explicit invalidation.'],
+ ['Question','Any certainty implied by a pattern name, precise ratio, indicator agreement, profile node or institutional narrative.'],
+ ['Review','Separate process adherence from outcome. Compare decisions across regimes, including no-trade cases and cost-aware results; refine rules only with evidence.']
+],'chart','Awesome Trader™ educational course. No live recommendations, individualized advice or promised returns.');
+
+const labValues={},quizStates={},exerciseState={checked:[],notes:''};
+const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const input=(id,label,value,attrs='')=>`<label>${label}<input id="${id}" name="${id}" value="${escapeHTML(value)}" ${attrs}></label>`;
+const select=(id,label,options,value)=>`<label>${label}<select id="${id}" name="${id}">${options.map(([v,t])=>`<option value="${v}" ${v===value?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const defaults={ohlc:{open:'100',high:'110',low:'94',close:'106'},fib:{low:'100',high:'120',direction:'up'},rsi:{period:'5',closes:'100,102,101,104,103,105,106'},scenario:{scenario:'retest'}};
+const scenarioData={
+ retest:{label:'Break and retest',prices:'99 → 101 → 103 → 101.5 → 104',answer:0,explanation:'A close above 102, a retest in 100–102 and a subsequent close above 102 satisfy this practice acceptance rule. This is a breakout / retest candidate, not guaranteed continuation.',diagram:'breakout'},
+ failed:{label:'Failed break',prices:'99 → 101 → 104 → 101 → 98',answer:1,explanation:'The initial close above 102 is followed by a close back inside the zone and then below it. Under the stated rule, this is a failed breakout; it does not guarantee further decline.',diagram:'fakeout'},
+ range:{label:'Contained tests',prices:'99 → 100.5 → 99 → 101.5 → 100',answer:2,explanation:'No completed close exceeds 102. The observations support contained testing / range behavior under this rule, not a completed breakout.',diagram:'range'}
+};
+function values(kind){return labValues[kind]||(labValues[kind]={...defaults[kind]});}
+function labHTML(kind){
+ const v=values(kind);let fields='',assumptions='';
+ if(kind==='ohlc'){fields=['open','high','low','close'].map(id=>input(id,id[0].toUpperCase()+id.slice(1),v[id],'type="number" step="any" min="0.000001" max="1000000"')).join('');assumptions='Positive synthetic price units, maximum 1,000,000. Require low ≤ open / close ≤ high. A zero-range candle is allowed and labeled flat.';}
+ if(kind==='fib'){fields=input('low','Swing low',v.low,'type="number" step="any" min="0.000001" max="1000000"')+input('high','Swing high',v.high,'type="number" step="any" min="0.000001" max="1000000"')+select('direction','Completed move',[['up','Up: low → high'],['down','Down: high → low']],v.direction);assumptions='Retracement: up H−rD; down L+rD. Two-anchor extension: up L+rD; down H−rD, D=H−L. No third pullback anchor. Negative projected levels are reported as outside a positive-price domain, not hidden.';}
+ if(kind==='rsi'){fields=input('period','Wilder period n (2–20)',v.period,'type="number" step="1" min="2" max="20"')+`<label>Closes (comma-separated, 3–40)<textarea id="closes" name="closes" rows="3">${escapeHTML(v.closes)}</textarea></label>`;assumptions='Positive prices ≤1,000,000. Seed mean gains / losses from n changes (n+1 closes), then Wilder α=1/n updates. All-flat averages use neutral RSI 50 by this lab’s explicit convention; other platforms may differ.';}
+ if(kind==='scenario'){fields=select('scenario','Scenario',Object.entries(scenarioData).map(([key,d])=>[key,d.label]),v.scenario);assumptions='Rule: acceptance candidate requires a completed close >102, a later test in 100–102, then close >102. Failure is a later close back inside after a break. These close sequences are summaries, not full execution paths.';}
+ return `<section class="lab"><div class="lab-layout"><div><div class="fields">${fields}</div><p class="assumptions">${assumptions}</p><button id="resetLab">Reset lab</button></div><div id="labResult" class="results" aria-live="polite"></div></div></section>`;
+}
+function number(v,label){if(String(v).trim()==='')throw Error(label+' is required.');const n=Number(v);if(!Number.isFinite(n)||n<=0||n>1000000)throw Error(label+' must be a finite positive number no greater than 1,000,000.');return n;}
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:4});
+const result=(label,value)=>`<div class="result"><span>${label}</span><strong>${escapeHTML(value)}</strong></div>`;
+function computeOHLC(v){const o=number(v.open,'Open'),h=number(v.high,'High'),l=number(v.low,'Low'),c=number(v.close,'Close');if(h<l||o<l||o>h||c<l||c>h)throw Error('Require low ≤ open and close ≤ high, and low ≤ high. No candle is drawn for inconsistent OHLC.');return {o,h,l,c,body:Math.abs(c-o),upper:h-Math.max(o,c),lower:Math.min(o,c)-l,range:h-l};}
+function computeFib(v){const l=number(v.low,'Swing low'),h=number(v.high,'Swing high');if(h<=l)throw Error('Swing high must be greater than swing low.');if(!['up','down'].includes(v.direction))throw Error('Choose an up or down completed move.');const d=h-l;return {d,retracements:[.236,.382,.5,.618,.786].map(r=>[r,v.direction==='up'?h-r*d:l+r*d]),extensions:[1.272,1.618,2].map(r=>[r,v.direction==='up'?l+r*d:h-r*d])};}
+function computeRSI(v){
+ const raw=String(v.period).trim(),n=Number(raw);if(raw===''||!Number.isInteger(n)||n<2||n>20)throw Error('Period must be an integer from 2 to 20.');
+ const parts=String(v.closes).split(',');if(parts.length<3||parts.length>40||parts.some(p=>p.trim()===''))throw Error('Provide 3–40 nonempty comma-separated closes.');
+ const prices=parts.map((p,i)=>number(p,'Close '+(i+1)));if(prices.length<n+1)throw Error('Period '+n+' needs at least '+(n+1)+' closes for '+n+' changes.');
+ const changes=prices.slice(1).map((p,i)=>p-prices[i]);let gain=changes.slice(0,n).reduce((s,d)=>s+Math.max(d,0),0)/n,loss=changes.slice(0,n).reduce((s,d)=>s+Math.max(-d,0),0)/n;
+ const rsi=()=>gain===0&&loss===0?50:loss===0?100:gain===0?0:100-100/(1+gain/loss);
+ const series=[{bar:n+1,rsi:rsi(),gain,loss}];for(let i=n;i<changes.length;i++){gain=((n-1)*gain+Math.max(changes[i],0))/n;loss=((n-1)*loss+Math.max(-changes[i],0))/n;series.push({bar:i+2,rsi:rsi(),gain,loss});}
+ return {n,prices,changes,series,gain,loss,rsi:rsi(),flat:gain===0&&loss===0};
+}
+function updateLab(kind){
+ const v=values(kind);document.querySelectorAll('#slide .fields input,#slide .fields select,#slide .fields textarea').forEach(el=>v[el.name]=el.value);const target=document.getElementById('labResult');
+ try{
+ if(kind==='ohlc'){const r=computeOHLC(v),span=r.range||1,y=p=>215-(p-r.l)/span*165;target.innerHTML=result('Direction',r.c>r.o?'Close > open':r.c<r.o?'Close < open':'Open = close')+result('Body',fmt(r.body))+result('Upper wick',fmt(r.upper))+result('Lower wick',fmt(r.lower))+result('Range',fmt(r.range))+svgFrame(bar(240,y(r.o),y(r.h),y(r.l),y(r.c),45)+text(45,33,r.range===0?'Flat: zero range':'Scaled to chosen extremes'),'Candle drawn from valid synthetic OHLC','OHLC shape only; no future signal.');}
+ if(kind==='fib'){const r=computeFib(v);target.innerHTML=result('Swing range',fmt(r.d))+'<h3>Retracements</h3>'+r.retracements.map(([ratio,p])=>result((ratio*100).toFixed(1)+'%',fmt(p))).join('')+'<h3 style="margin-top:1rem">Two-anchor extensions</h3>'+r.extensions.map(([ratio,p])=>result((ratio*100).toFixed(1)+'%',fmt(p)+(p<=0?' · outside positive-price domain':''))).join('')+'<p class="small">Levels are arithmetic references, not predictions or recommended entries.</p>';}
+ if(kind==='rsi'){const r=computeRSI(v);let points=r.series.map((p,i)=>`${55+(r.series.length===1?180:i*390/(r.series.length-1))},${225-p.rsi*1.8}`);let plot=r.series.length===1?`<circle cx="235" cy="${225-r.rsi*1.8}" r="5" fill="var(--accent)"/>`:path('M'+points.join('L'));target.innerHTML=result('Latest RSI',fmt(r.rsi))+result('Latest average gain',fmt(r.gain))+result('Latest average loss',fmt(r.loss))+result('Seed at close',String(r.n+1))+result('Recursive updates',String(r.series.length-1))+svgFrame(plot+path('M40 99H470M40 171H470','reference')+text(45,91,'70')+text(45,192,'30'),'Calculated Wilder RSI series','Calculated from your specified synthetic closes.')+`<p class="small">${r.flat?'All-flat convention: neutral 50.':'Higher RSI reflects the smoothed gain / loss balance; it is not an automatic reversal signal.'}</p>`;}
+ if(kind==='scenario'){const d=scenarioData[v.scenario];if(!d)throw Error('Choose one of the three scenarios.');target.innerHTML=`<p><b>Completed closes:</b> ${d.prices}</p>${diagram(d.diagram)}<h3>Best description under this rule?</h3><div class="options">${['Breakout / retest candidate','Failed break','Contained testing / range'].map((a,i)=>`<button data-scenario-answer="${i}">${a}</button>`).join('')}</div><div id="scenarioFeedback" class="feedback" aria-live="polite" hidden></div>`;target.querySelectorAll('[data-scenario-answer]').forEach(b=>b.onclick=()=>{const correct=Number(b.dataset.scenarioAnswer)===d.answer;target.querySelectorAll('[data-scenario-answer]').forEach(x=>x.classList.remove('correct','incorrect'));b.classList.add(correct?'correct':'incorrect');const f=document.getElementById('scenarioFeedback');f.hidden=false;f.innerHTML=`<b>${correct?'Correct.':'Reconsider the stated rule.'}</b> ${d.explanation}`;});}
+ }catch(error){target.innerHTML=`<p class="error" role="alert">${escapeHTML(error.message)}</p>`;}
+}
+const exerciseChecks=[
+ 'Regime / higher timeframe: rising daily swings, with an H1 pullback or failed-break alternative.',
+ 'Context / setup: resistance 100–102; choose whether the break and retest actually qualify.',
+ 'Trigger: a completed close above 102 after a zone test; execution price must be modeled separately.',
+ 'Invalidation: write one observable rule and distinguish it from a protective order.',
+ 'Exit: use 110 as a conditional reference, plus a failure / time-based exit scenario.',
+ 'Risk / costs: planned distance, position size, spread .2, fee .1, slippage / gaps and aggregate exposure.',
+ 'Journal: save decision-time chart, parameters, alternative, rationale, fills and rule adherence.'
+];
+function exerciseHTML(){return `<section class="lab"><div class="lab-layout"><div><h2>Your process checklist</h2><div class="checklist">${exerciseChecks.map((t,i)=>`<label><input type="checkbox" data-check="${i}" ${exerciseState.checked.includes(i)?'checked':''}>${t}</label>`).join('')}</div><label class="journal">Write your hypothesis, alternative and no-trade condition<textarea id="journalNotes">${escapeHTML(exerciseState.notes)}</textarea></label><p id="exerciseProgress" class="small" aria-live="polite"></p><button id="showExercise">Show worked reasoning</button><button id="resetExercise">Reset exercise</button></div><div>${diagram('breakout')}<div id="exerciseAnswer" class="feedback" hidden><h3>One possible explanation</h3><p>The daily uptrend gives context, not certainty. H1 closes 103 then 104 after a retest are consistent with acceptance under the lab rule. An alternative is a failed break returning inside 100–102.</p><p>For arithmetic practice only: assumed entry 104, protective reference 99, exit reference 110. Distance risk 5; gross potential gain 6; gross ratio 1.2. With combined modeled cost .3 on each completed outcome: net gain 5.7, loss magnitude 5.3, ratio ≈1.0755. Costs are assumed additive once per completed trade here, not a universal fill model.</p><p>A separate analytical rule could be a completed close below 100. That rule and a protective order at 99 differ. Size depends on a chosen loss budget, point value and execution stress; none is supplied. Gaps can exceed modeled loss. If costs, uncertainty or size constraints make the plan unsuitable, no trade is valid.</p><p>Record the decision-time chart and evaluate adherence, not just whether 110 was reached.</p></div></div></div></section>`;}
+let current=0;
+function bodyHTML(s){return s.lab?labHTML(s.lab):s.questions?'<section id="quizBody" class="quiz"></section>':s.exercise?exerciseHTML():s.diagram?`<div class="layout">${cards(s.items)}${diagram(s.diagram)}</div>`:cards(s.items);}
+function printInteractive(s){
+ if(s.exercise)return `<div class="layout">${cards([
+ ['Write the process','Regime / higher timeframe → context → setup → completed trigger → invalidation → exit → risk / costs → journal. Include a competing failed-break scenario and a no-trade condition.'],
+ ['One worked hypothesis','Daily rising swings give context. H1 break and retest closes support an acceptance candidate. A completed close below 100 could invalidate analytically; a protective reference at 99 is a separate order hypothesis and can slip.'],
+ ['Arithmetic, not advice','Assumed entry 104, exit reference 110, protective reference 99: risk distance 5, gain distance 6, gross ratio 1.2. Add assumed total cost .3 once per completed outcome: net gain 5.7, loss magnitude 5.3, ratio ≈1.0755. No loss budget or point value is supplied, so no position size is inferred. Stress gaps and record actual fills.']
+ ])}${diagram('breakout')}</div><p class="small">The on-screen exercise includes a checklist and editable notes. No trade is a valid conclusion; the target is conditional.</p>`;
+ const data={
+ ohlc:[[['Default inputs','O 100, H 110, L 94, C 106. Body 6; upper wick 4; lower wick 6; range 16.'],['Validity','Use finite positive prices ≤1,000,000; low ≤ open / close ≤ high. A flat zero-range candle is allowed. Invalid inputs draw no result.'],['Practice','Change one input, calculate the expected body / wick changes, then compare the on-screen lab. A shape does not predict the next bar.']],'ohlc'],
+ scenario:[[['Stated rule','Zone 100–102. Acceptance candidate: close >102, later test within the zone, then close >102. Failure: close back inside after a break.'],['Scenarios and answers','99→101→103→101.5→104: breakout / retest candidate. 99→101→104→101→98: failed break. 99→100.5→99→101.5→100: contained testing.'],['Practice','Explain why the rule fits, then describe an alternative future outcome. These completed-close summaries do not specify executable fills or the intrabar path.']],'breakout'],
+ rsi:[[['Default calculation','Closes 100,102,101,104,103,105,106; n=5. Seed gain=1.4, loss=.4 at close 6. One update yields gain=1.32, loss=.32, latest RSI≈80.4878.'],['Method','Seed mean gains / losses from n changes; next average=((n−1)×prior average+new gain / loss)/n. RSI=100−100/(1+average gain/average loss).'],['Validity / convention','Period 2–20; 3–40 finite positive closes ≤1,000,000 and at least n+1 closes. All-flat averages use neutral 50 in this lab. Up-only=100, down-only=0. Extremes are not automatic reversal signals.']],'rsi'],
+ fib:[[['Default upward move','L=100, H=120, D=20. Retracements: 23.6%=115.28; 38.2%=112.36; 50%=110; 61.8%=107.64; 78.6%=104.28. Extensions: 127.2%=125.44; 161.8%=132.36; 200%=140.'],['Direction / anchors','Retracements: upward H−rD, downward L+rD. Two-anchor extensions: upward L+rD, downward H−rD. These are not three-point projections.'],['Validity / limitations','Finite positive anchors ≤1,000,000; H>L. Report nonpositive projected levels as outside a positive-price domain. Anchors are subjective, 50% is conventional, and ratios do not guarantee reactions.']],'fib']
+ };
+ return `<div class="layout">${cards(data[s.lab][0])}${diagram(data[s.lab][1])}</div><p class="small">Use the on-screen lab to edit inputs and inspect immediate explanations. Print shows the documented default calculation.</p>`;
+}
+function slideHTML(s,index,printing=false){return `<div class="eyebrow">${moduleNames[s.module]} · ${printing?'Slide '+(index+1):s.lab?'Interactive lab':s.questions?'Knowledge check':s.exercise?'Process exercise':'Technical analysis'}</div><h1 ${printing?'':'id="slideTitle" tabindex="-1"'}>${s.title}</h1><p class="lead">${s.lead}</p>${printing&&s.questions?cards(s.questions.map(([q,a,right,ex])=>[q,`Answer: ${a[right]}. ${ex}`])):printing&&(s.lab||s.exercise)?printInteractive(s):bodyHTML(s)}${s.note?`<aside class="note">${s.note}</aside>`:''}${s.takeaway?`<p class="takeaway">${s.takeaway}</p>`:''}${printing?ownership:''}`;}
+function renderQuiz(){
+ const s=slides[current],state=quizStates[current]||(quizStates[current]={q:0,answers:[]}),q=s.questions[state.q],answer=state.answers[state.q],answered=answer!==undefined;
+ const score=state.answers.filter((a,i)=>a===s.questions[i][2]).length,complete=state.answers.length===s.questions.length&&state.answers.every(a=>a!==undefined);
+ document.getElementById('quizBody').innerHTML=`<p class="small">Question ${state.q+1} / ${s.questions.length}${complete?' · Completed · '+score+' / '+s.questions.length+' correct':''}</p><h2>${q[0]}</h2><div class="options">${q[1].map((a,i)=>`<button data-answer="${i}" ${answered?'disabled':''} class="${answered&&i===q[2]?'correct':answered&&i===answer?'incorrect':''}">${a}</button>`).join('')}</div>${answered?`<div class="feedback" role="status"><b>${answer===q[2]?'Correct.':'Not quite.'}</b> ${q[3]}</div>`:''}<div class="quiz-actions"><button id="quizPrevious" ${state.q===0?'disabled':''}>Previous question</button><button id="quizNext" ${!answered||state.q===s.questions.length-1?'disabled':''}>Next question</button><button id="quizReset">Reset quiz</button></div>`;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{state.answers[state.q]=Number(b.dataset.answer);renderQuiz();document.getElementById(state.q===s.questions.length-1?'quizReset':'quizNext').focus();});
+ document.getElementById('quizPrevious').onclick=()=>{state.q--;renderQuiz();};document.getElementById('quizNext').onclick=()=>{state.q++;renderQuiz();document.getElementById('quizBody').querySelector('[data-answer]').focus();};document.getElementById('quizReset').onclick=()=>{quizStates[current]={q:0,answers:[]};renderQuiz();document.getElementById('quizBody').querySelector('[data-answer]').focus();};
+}
+function bindExercise(){const progress=()=>document.getElementById('exerciseProgress').textContent=`${exerciseState.checked.length} / ${exerciseChecks.length} process items checked. Self-review, not a validated trading score.`;document.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{exerciseState.checked=Array.from(document.querySelectorAll('[data-check]:checked'),x=>Number(x.dataset.check));progress();});document.getElementById('journalNotes').oninput=e=>exerciseState.notes=e.target.value;document.getElementById('showExercise').onclick=()=>{const a=document.getElementById('exerciseAnswer');a.hidden=!a.hidden;document.getElementById('showExercise').textContent=a.hidden?'Show worked reasoning':'Hide worked reasoning';};document.getElementById('resetExercise').onclick=()=>{exerciseState.checked=[];exerciseState.notes='';render();};progress();}
+function render(focus=false){
+ const s=slides[current];document.getElementById('slide').innerHTML=slideHTML(s,current);document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;document.getElementById('progress').max=slides.length;document.getElementById('progress').value=current+1;document.getElementById('slideSelect').value=current;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;
+ document.querySelectorAll('[data-module]').forEach(b=>{if(Number(b.dataset.module)===s.module)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});document.getElementById('announcement').textContent=`Slide ${current+1} of ${slides.length}: ${s.title}`;
+ if(s.lab){document.querySelectorAll('#slide .fields input,#slide .fields select,#slide .fields textarea').forEach(el=>el.addEventListener('input',()=>updateLab(s.lab)));document.getElementById('resetLab').onclick=()=>{labValues[s.lab]={...defaults[s.lab]};render();};updateLab(s.lab);}
+ if(s.questions)renderQuiz();if(s.exercise)bindExercise();if(focus){document.getElementById('slideTitle').focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function go(index,focus=true){if(!Number.isInteger(index)||index<0||index>=slides.length)return;current=index;render(focus);history.replaceState(null,'','#slide-'+(current+1));}
+document.getElementById('modules').innerHTML=moduleNames.map((m,i)=>`<button data-module="${i}">${m}</button>`).join('');document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>go(slides.findIndex(s=>s.module===Number(b.dataset.module))));
+document.getElementById('slideSelect').innerHTML=slides.map((s,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')} · ${s.title}</option>`).join('');document.getElementById('slideSelect').onchange=e=>go(Number(e.target.value));document.getElementById('prev').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);
+const help=document.getElementById('help'),helpButton=document.getElementById('helpButton');let helpReturn=helpButton;
+function openHelp(){helpReturn=document.activeElement;help.hidden=false;document.querySelector('.help-content').focus();}
+function closeHelp(){help.hidden=true;if(helpReturn&&helpReturn.isConnected)helpReturn.focus();else helpButton.focus();}
+helpButton.onclick=openHelp;document.getElementById('closeHelp').onclick=closeHelp;help.onclick=e=>{if(e.target===help)closeHelp();};
+document.addEventListener('keydown',e=>{if(!help.hidden){if(e.key==='Escape'){e.preventDefault();closeHelp();}if(e.key==='Tab'){e.preventDefault();document.getElementById('closeHelp').focus();}return;}if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,button,[contenteditable="true"]')||e.key!=='?'&&e.target.closest('figure'))return;const actions={ArrowRight:()=>go(current+1),PageDown:()=>go(current+1),ArrowLeft:()=>go(current-1),PageUp:()=>go(current-1),Home:()=>go(0),End:()=>go(slides.length-1),'?':openHelp};if(actions[e.key]){e.preventDefault();actions[e.key]();}});
+const fullscreen=document.getElementById('fullscreen'),globalError=document.getElementById('globalError');
+fullscreen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error('Fullscreen API is unavailable.');globalError.hidden=true;}catch(error){globalError.textContent='Use your browser’s fullscreen control instead. '+error.message;globalError.hidden=false;}};
+if(!document.documentElement.requestFullscreen)fullscreen.textContent='Fullscreen help';
+document.addEventListener('fullscreenchange',()=>fullscreen.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+function buildPrint(){document.getElementById('printDeck').innerHTML=slides.map((s,i)=>`<article class="print-slide">${slideHTML(s,i,true)}</article>`).join('');}
+window.addEventListener('beforeprint',buildPrint);window.addEventListener('afterprint',()=>document.getElementById('printDeck').innerHTML='');
+const hash=/^#slide-(\d+)$/.exec(location.hash);if(hash&&Number(hash[1])>=1&&Number(hash[1])<=slides.length)current=Number(hash[1])-1;render();
+window.addEventListener('hashchange',()=>{const h=/^#slide-(\d+)$/.exec(location.hash);if(h)go(Number(h[1])-1);});
+</script>
+</body>
+</html>
